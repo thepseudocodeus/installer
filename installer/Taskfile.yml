@@ -1,0 +1,20 @@
+# https://taskfile.dev
+
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task -a
+
+    desc: Default task command that lists possible commands
+
+  py-setup:
+    cmds:
+      - uv add loguru typer mypy pytest python-dotenv
+    desc: Setup python environment for project
+
+  py-main:
+    cmds:
+      - uv run main.py
+    desc: Run project python script

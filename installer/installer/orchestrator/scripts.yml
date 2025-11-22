@@ -1,0 +1,27 @@
+scripts:
+  - name: check_installed
+    path: ../scripts/bash/check-installed.sh
+    language: bash
+    args: ["{{package}}"]
+    depends_on: []
+
+  - name: verify_repo
+    path: ../scripts/bash/verify-repo.sh
+    language: bash
+    args: ["{{package}}"]
+    depends_on:
+      - check_installed
+
+  - name: install_package
+    path: ../scripts/bash/install-package.sh
+    language: bash
+    args: ["{{package}}"]
+    depends_on:
+      - verify_repo
+
+  - name: track_files
+    path: ../scripts/bash/track-files.sh
+    language: bash
+    args: ["{{package}}"]
+    depends_on:
+      - install_package
